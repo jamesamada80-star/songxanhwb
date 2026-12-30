@@ -712,7 +712,7 @@
  return `<iframe src="${esc(parsed.src)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="Video"></iframe>`;
  }
 
- function resizeImageToDataUrl(file, maxW = 640) {
+ function resizeImageToDataUrl(file, maxW = 1600) {
  return new Promise((resolve) => {
  const reader = new FileReader();
  reader.onload = (e) => {
@@ -723,8 +723,8 @@
  canvas.width = Math.round(img.width * scale);
  canvas.height = Math.round(img.height * scale);
  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
- let q = 0.75, out = canvas.toDataURL('image/jpeg', q);
- while (out.length > 25000) {
+ let q = 0.85, out = canvas.toDataURL('image/jpeg', q);
+ while (out.length > 900000) {
  if (q > 0.4) q -= 0.1; else { canvas.width *= 0.8; canvas.height *= 0.8; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); }
  out = canvas.toDataURL('image/jpeg', q);
  }
