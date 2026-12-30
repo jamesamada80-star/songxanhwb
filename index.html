@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>SỐNG XANH — Tạp Chí &amp; Diễn Đàn Lối Sống Xanh</title>
+
+ <!-- Google Fonts: Newsreader (Serif), Inter (Sans), JetBrains Mono (Monospace) -->
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+ <!-- Tailwind CSS -->
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>
+ tailwind.config = {
+ darkMode: 'class',
+ theme: {
+ extend: {
+ fontFamily: {
+ serif: ['"Newsreader"', 'Georgia', 'serif'],
+ sans: ['"Inter"', 'system-ui', 'sans-serif'],
+ mono: ['"JetBrains Mono"', 'monospace'],
+ },
+ colors: {
+ paper: {
+ DEFAULT: '#EEF6EC',
+ dark: '#0E1912',
+ },
+ surface: {
+ DEFAULT: '#FFFFFF',
+ dark: '#16251C',
+ },
+ ink: {
+ DEFAULT: '#102A1C',
+ dark: '#E9F3EA',
+ },
+ muted: {
+ DEFAULT: '#4C6355',
+ dark: '#9DB5A5',
+ },
+ hairline: {
+ DEFAULT: '#D2E3D1',
+ dark: '#27392D',
+ },
+ forest: {
+ DEFAULT: '#1D6B43',
+ hover: '#145032',
+ dark: '#62B082',
+ },
+ crimson: {
+ DEFAULT: '#8C2626',
+ dark: '#D46A6A',
+ },
+ },
+ },
+ },
+ };
+ </script>
+ <style id="songxanh-custom-theme-fallback">
+  :root {
+    --sx-paper: #EEF6EC;
+    --sx-surface: #FFFFFF;
+    --sx-ink: #102A1C;
+    --sx-muted: #4C6355;
+    --sx-hairline: #D2E3D1;
+    --sx-forest: #1D6B43;
+    --sx-forest-hover: #123B26;
+    --sx-crimson: #8F2828;
+    --sx-card-bg: #FFFFFF;
+    --sx-card-ink: #102A1C;
+    --sx-card-muted: #4A463E;
+    --sx-card-border: #D2E3D1;
+  }
+  html.dark {
+    --sx-paper: #121210;
+    --sx-surface: #1B1A17;
+    --sx-ink: #EFECE4;
+    --sx-muted: #9E988C;
+    --sx-hairline: #2E2D27;
+    --sx-forest: #67B889;
+    --sx-forest-hover: #529E72;
+    --sx-crimson: #DC7272;
+    --sx-card-bg: #1B1A17;
+    --sx-card-ink: #EFECE4;
+    --sx-card-muted: #A9A397;
+    --sx-card-border: #2E2D27;
+  }
+
+  body {
+    background-color: var(--sx-paper);
+    color: var(--sx-ink);
+  }
+
+  /* Visual polish on cards so the page feels like an illustrated school magazine, not plain text */
+  #editorialFeedGrid > article {
+    background-color: var(--sx-surface);
+    border: 1px solid var(--sx-hairline);
+    border-radius: 6px;
+    padding: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #editorialFeedGrid > article:hover {
+    transform: translateY(-2px);
+    border-color: var(--sx-forest);
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.28);
+  }
+
+  .sx-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: rgba(26, 82, 53, 0.1);
+    color: var(--sx-forest);
+  }
+  html.dark .sx-cat-pill {
+    background-color: rgba(103, 184, 137, 0.14);
+  }
+
+  /* Modals high-contrast & clean */
+  [id$="Modal"].fixed.inset-0 {
+    background-color: rgba(10, 10, 9, 0.82);
+  }
+  [id$="Modal"] > div > div {
+    background-color: var(--sx-card-bg) !important;
+    color: var(--sx-card-ink) !important;
+    border-color: var(--sx-card-border) !important;
+    border-radius: 8px !important;
+  }
+  [id$="Modal"] h1,
+  [id$="Modal"] h2,
+  [id$="Modal"] h3,
+  [id$="Modal"] h4,
+  [id$="Modal"] strong {
+    color: var(--sx-card-ink) !important;
+  }
+  [id$="Modal"] p,
+  [id$="Modal"] span,
+  [id$="Modal"] label,
+  [id$="Modal"] div {
+    color: inherit;
+  }
+  [id$="Modal"] .text-muted,
+  [id$="Modal"] .dark\:text-muted-dark {
+    color: var(--sx-card-muted) !important;
+  }
+  [id$="Modal"] input,
+  [id$="Modal"] textarea,
+  [id$="Modal"] select {
+    background-color: var(--sx-paper) !important;
+    color: var(--sx-card-ink) !important;
+    border-color: var(--sx-card-border) !important;
+    border-radius: 6px !important;
+  }
+  [id$="Modal"] input::placeholder,
+  [id$="Modal"] textarea::placeholder {
+    color: var(--sx-card-muted) !important;
+    opacity: 0.85;
+  }
+
+  img, iframe, video { max-width: 100%; }
+  h1, h3, p { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    input, textarea, select { font-size: 16px !important; }
+    button { min-height: 40px; }
+    #btnStudentWriteArticle, #btnPrimarySubmit { flex: 1 1 100%; justify-content: center; }
+    header .shrink-0 { width: 100%; }
+    #toastBox { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+  }
+
+  body, button, input, textarea, select, .font-mono, .sx-cat-pill { font-family: "Be Vietnam Pro", system-ui, sans-serif !important; }
+  .font-mono, .sx-cat-pill, button, .uppercase { text-transform: none !important; letter-spacing: 0 !important; }
+  button, input, textarea, select { border-radius: 999px !important; }
+  textarea { border-radius: 14px !important; }
+  header { background: #14472f; border: 0 !important; border-radius: 0 0 0 64px; }
+  header a, header a span, header p { color: #f1fbe9 !important; }
+  header a span { color: #b7e36b !important; }
+  header button { background: #b7e36b !important; color: #102a1c !important; border: 0 !important; padding: 12px 22px !important; font-weight: 600; font-size: 13px !important; }
+  header #btnStudentWriteArticle { background: transparent !important; color: #f1fbe9 !important; border: 1px solid #f1fbe966 !important; }
+  #filterTabs { gap: 8px !important; }
+  .filter-tab { white-space: nowrap; padding: 7px 16px; font-size: 12px; border: 1px solid var(--sx-hairline); background: var(--sx-surface); }
+  .filter-tab.on { background: var(--sx-forest); border-color: var(--sx-forest); color: var(--sx-surface); }
+  #editorialFeedGrid > article { border-radius: 22px !important; padding: 14px; }
+  #editorialFeedGrid .aspect-\[16\/10\], #leadStoryContainer .aspect-video, #cinemaGrid .aspect-video { border-radius: 16px !important; }
+  [id$="Modal"] > div > div { border-radius: 20px !important; overflow: clip; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #7cbf3a; outline-offset: 2px; }
+  @media (max-width: 640px) { header { border-radius: 0 0 0 36px; } }
+</style>
+
+</head>
+<body class="bg-paper text-ink dark:bg-paper-dark dark:text-ink-dark font-sans antialiased transition-colors duration-200 selection:bg-forest selection:text-paper">
+
+ <!-- ==================== 1. TOP UTILITY BAR ==================== -->
+ <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 min-h-11 py-1.5 flex flex-wrap items-center justify-between gap-3">
+ <!-- Left: Issue Metadata & Current Role Indicator -->
+ <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">
+ <span class="text-ink dark:text-ink-dark font-medium"><span id="today"></span></span>
+ <span class="hidden sm:inline text-hairline dark:text-hairline-dark">|</span>
+ <span id="roleBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-hairline dark:border-hairline-dark text-ink dark:text-ink-dark rounded-[2px]">
+ <span id="roleDot" class="w-1.5 h-1.5 rounded-full bg-muted dark:bg-muted-dark"></span>
+ <span id="roleBadgeText">VAI TRÒ: ĐỘC GIẢ</span>
+ </span>
+ </div>
+
+ <!-- Right: Theme Toggle & Admin Login/Logout -->
+ <div class="flex items-center gap-3 sm:gap-4 font-mono text-[11px] uppercase tracking-wider">
+ <button id="btnLang" type="button" data-no-i18n class="py-1 font-semibold">English</button>
+ <button id="btnToggleTheme" type="button" class="inline-flex items-center gap-1.5 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors py-1" title="Chuyển chế độ Sáng / Tối">
+ <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+ <svg class="w-3.5 h-3.5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+ <span id="themeLabel" class="hidden sm:inline">Tối</span>
+ </button>
+
+ <span class="h-3.5 w-px bg-hairline dark:bg-hairline-dark"></span>
+
+ <button id="btnAdminAuth" type="button" class="inline-flex items-center gap-1.5 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors py-1">
+ <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+ <span id="adminAuthLabel">Đăng nhập Ban biên tập</span>
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- ==================== 2. EDITORIAL MASTHEAD ==================== -->
+ <header class="border-b-2 border-ink dark:border-ink-dark">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
+ <div class="space-y-2">
+ <a href="#top" class="font-serif text-4xl sm:text-6xl font-medium tracking-[-0.03em] leading-none text-ink dark:text-ink-dark block">
+ SỐNG XANH<span class="text-forest dark:text-forest-dark">.</span>
+ </a>
+ <p class="text-sm text-muted dark:text-muted-dark max-w-xl leading-relaxed">
+ Ấn phẩm tuyên truyền lối sống bền vững &amp; Diễn thuyết Tiếng Anh học đường
+ </p>
+ </div>
+
+ <div class="flex flex-wrap items-center gap-3 shrink-0">
+ <button id="btnStudentWriteArticle" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 border border-ink dark:border-ink-dark bg-surface dark:bg-surface-dark hover:bg-ink hover:text-paper dark:hover:bg-ink-dark dark:hover:text-paper-dark text-ink dark:text-ink-dark font-mono text-[11px] uppercase tracking-wider rounded-[4px] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Học sinh viết bài</span>
+        </button>
+        <button id="btnPrimarySubmit" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-paper-dark text-paper font-mono text-[11px] uppercase tracking-wider rounded-[4px] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="primarySubmitLabel">Gửi bài cộng tác</span>
+        </button>
+ </div>
+ </div>
+ </header>
+
+ <!-- ==================== 3. ADMIN COMMAND BAR (ONLY WHEN LOGGED IN) ==================== -->
+ <div id="adminCommandBar" class="hidden border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider">
+ <div class="flex flex-wrap items-center gap-3">
+ <span class="inline-flex items-center gap-1.5 font-semibold text-forest dark:text-forest-dark">
+ <span class="w-2 h-2 rounded-full bg-forest dark:bg-forest-dark"></span>
+ <span id="adminActiveName">BAN BIÊN TẬP</span>
+ </span>
+ <span class="text-hairline dark:text-hairline-dark">|</span>
+ <button id="btnOpenModeration" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 border border-hairline dark:border-hairline-dark hover:border-ink dark:hover:border-ink-dark text-ink dark:text-ink-dark rounded-[2px] transition-colors">
+ <span>Chờ duyệt</span>
+ <span id="pendingCountBadge" class="px-1.5 py-0.2 bg-crimson text-paper rounded-[2px]">0</span>
+ </button>
+ <button id="btnAdminPublish" type="button" class="px-2.5 py-1 bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark hover:bg-forest dark:hover:bg-forest-dark rounded-[2px] transition-colors">
+ + Đăng bài ngay
+ </button>
+ </div>
+
+ <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+ <button id="btnToggleModerationMode" type="button" class="px-2.5 py-1 border border-hairline dark:border-hairline-dark hover:border-ink dark:hover:border-ink-dark text-ink dark:text-ink-dark rounded-[2px] transition-colors">
+ Duyệt bài trước khi đăng: <span id="moderationModeLabel" class="font-semibold text-forest dark:text-forest-dark">BẬT</span>
+ </button>
+ 
+ <button id="btnOpenPinSettings" type="button" class="px-2.5 py-1 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">
+ Đổi mật khẩu
+ </button>
+ <button id="btnAdminLogout" type="button" class="px-2.5 py-1 text-crimson dark:text-crimson-dark hover:underline">
+ Đăng xuất
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- ==================== 4. STICKY FILTER & SEARCH STRIP ==================== -->
+ <nav class="sticky top-0 z-30 bg-paper/95 dark:bg-paper-dark/95 backdrop-blur-sm border-b border-hairline dark:border-hairline-dark">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <div id="filterTabs" class="flex items-center gap-5 sm:gap-6 overflow-x-auto py-3"></div>
+
+ <div class="flex items-center gap-2 py-2 sm:py-0 border-t sm:border-t-0 border-hairline dark:border-hairline-dark sm:w-64">
+ <svg class="w-3.5 h-3.5 text-muted dark:text-muted-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+ <input id="searchInput" type="text" placeholder="Tìm tiêu đề, tác giả, lớp..." class="w-full bg-transparent text-xs text-ink dark:text-ink-dark placeholder:text-muted dark:placeholder:text-muted-dark focus:outline-none py-1" />
+ </div>
+ </div>
+ </nav>
+
+ <!-- ==================== PENDING SUBMISSION CONFIRMATION BANNER ==================== -->
+ <div id="pendingNoticeBanner" class="hidden border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+ <p class="font-mono text-xs text-forest dark:text-forest-dark">
+ ĐÃ TIẾP NHẬN BÀI CỘNG TÁC — Bài của bạn đang nằm trong hàng đợi kiểm duyệt và sẽ hiển thị ngay khi Ban biên tập phê duyệt.
+ </p>
+ <button id="btnDismissPendingNotice" type="button" class="font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark shrink-0">Đóng</button>
+ </div>
+ </div>
+
+ <!-- ==================== 5. HERO LEAD STORY (2-COLUMN ASYMMETRIC) ==================== -->
+ <section id="leadStorySection" class="border-b border-hairline dark:border-hairline-dark">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+ <div id="leadStoryContainer" class="grid grid-cols-1 lg:grid-cols-12">
+ <!-- Rendered by JS -->
+ </div>
+ </div>
+ </section>
+
+ <!-- ==================== 6. DARK EDITORIAL STRIP: ENGLISH SPEAKING CLIPS ==================== -->
+ <section id="cinemaBand" class="bg-[#0E1912] text-[#E9F3EA] border-b border-[#27392D]">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+ <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#27392D]">
+ <div>
+ <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#62B082] mb-2">
+ <span class="w-1.5 h-1.5 rounded-full bg-[#62B082]"></span>
+ <span>ENGLISH SPEAKING CLIPS</span>
+ </div>
+ <h2 class="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#E9F3EA]">
+ Góc Diễn Thuyết Tiếng Anh
+ </h2>
+ </div>
+ <button id="btnSubmitClipShortcut" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#E9F3EA]/85 hover:text-[#E9F3EA] border border-[#27392D] hover:border-[#E9F3EA]/50 px-3.5 py-2 rounded-[2px] transition-colors">
+ <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+ <span>Gửi clip diễn thuyết</span>
+ </button>
+ </div>
+
+ <div id="cinemaGrid" class="grid grid-cols-1 md:grid-cols-3 gap-0 md:divide-x divide-[#27392D]">
+ <!-- Rendered by JS -->
+ </div>
+ </div>
+ </section>
+
+ <!-- ==================== 7. MAIN 3-COLUMN EDITORIAL GRID ==================== -->
+ <main class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+ <div class="flex items-center justify-between pb-4 mb-8 border-b border-hairline dark:border-hairline-dark">
+ <h2 class="font-mono text-xs uppercase tracking-widest text-ink dark:text-ink-dark font-semibold">
+ Bài viết &amp; Lưu trữ Đã Duyệt
+ </h2>
+ <span id="feedCount" class="font-mono text-[11px] text-muted dark:text-muted-dark">0 bài</span>
+ </div>
+
+ <div id="syncLoading" class="hidden py-10 text-center font-mono text-xs text-muted dark:text-muted-dark">
+ Đang đồng bộ dữ liệu từ Google Sheets...
+ </div>
+
+ <div id="editorialFeedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+ <!-- Rendered by JS -->
+ </div>
+
+ <div id="emptyFeedState" class="hidden py-16 text-center border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px]">
+ <p class="font-serif text-xl text-ink dark:text-ink-dark">Không tìm thấy bài viết phù hợp.</p>
+ <p class="text-xs text-muted dark:text-muted-dark mt-2">Hãy thử đổi từ khóa tìm kiếm hoặc chọn lại chuyên mục khác.</p>
+ </div>
+ </main>
+
+ <!-- ==================== 8. EDITORIAL FOOTER / COLOPHON ==================== -->
+ <footer class="border-t border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark">
+ <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+ <div class="space-y-1">
+ <div class="font-serif text-lg font-medium text-ink dark:text-ink-dark">SỐNG XANH.</div>
+ <p class="text-xs text-muted dark:text-muted-dark">
+ Tạp chí &amp; Diễn đàn Lối sống xanh học đường. 
+ </p>
+ </div>
+
+ 
+ </div>
+ </footer>
+
+ <!-- ==================== MODAL 1: ARTICLE, VIDEO & COMMENTS READER ==================== -->
+ <div id="readerModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
+ <div class="min-h-screen flex items-start justify-center p-0 sm:p-6">
+ <div class="w-full max-w-4xl bg-paper dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
+ <div class="sticky top-0 z-10 bg-surface/95 dark:bg-surface-dark/95 backdrop-blur-sm border-b border-hairline dark:border-hairline-dark px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+ <div id="readerMetaTop" class="font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark truncate"></div>
+ <button id="btnCloseReader" type="button" class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark py-1 shrink-0">
+ <span>Đóng</span>
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+ </button>
+ </div>
+
+ <div id="readerContent" class="p-5 sm:p-8 lg:p-10 space-y-8">
+ <!-- Rendered by JS -->
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ==================== MODAL 2: SUBMIT POST / ENGLISH CLIP ==================== -->
+ <div id="submitModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
+ <div class="min-h-screen flex items-start justify-center p-0 sm:p-6">
+ <div class="w-full max-w-2xl bg-paper dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
+ <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark px-5 sm:px-7 h-14 flex items-center justify-between">
+ <span id="submitModalTitle" class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Gửi bài cộng tác / Clip Tiếng Anh</span>
+ <button id="btnCloseSubmit" type="button" class="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark p-1" aria-label="Đóng">
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+ </button>
+ </div>
+
+ <form id="submitForm" class="p-5 sm:p-7 space-y-5">
+ <div id="submitRoleNote" class="px-3.5 py-2.5 border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark font-mono text-[11px] text-muted dark:text-muted-dark rounded-[2px]"></div>
+
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-2">Loại nội dung</label>
+ <div class="grid grid-cols-2 border border-hairline dark:border-hairline-dark rounded-[2px] overflow-hidden">
+ <button type="button" data-post-type="english-clip" class="type-switch-btn py-2.5 text-xs font-mono uppercase tracking-wider bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark font-medium transition-colors">
+ Clip Tiếng Anh
+ </button>
+ <button type="button" data-post-type="article" class="type-switch-btn py-2.5 text-xs font-mono uppercase tracking-wider bg-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">
+ Bài viết tuyên truyền
+ </button>
+ </div>
+ <input id="formPostType" type="hidden" value="english-clip" />
+ </div>
+
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Tiêu đề *</label>
+ <input id="formTitle" type="text" required placeholder="VD: Rethinking Single-Use Plastics on Campus" class="w-full px-3 py-2.5 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Tác giả / Nhóm *</label>
+ <input id="formAuthor" type="text" required placeholder="Nguyễn Minh Anh" class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
+ </div>
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Lớp / Đơn vị *</label>
+ <input id="formClass" type="text" required placeholder="11A2" class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
+ </div>
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Chuyên mục</label>
+ <input id="formCategory" list="catList" maxlength="30" required placeholder="Chọn hoặc tự nhập" class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" /><datalist id="catList"></datalist>
+ </div>
+ </div>
+
+ <!-- Video Input & Preview -->
+ <div class="p-4 border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px] space-y-3">
+ <div class="flex items-center justify-between gap-2">
+ <label class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-ink-dark font-semibold">Link video (YouTube hoặc Google Drive)</label>
+ <input id="formDuration" type="text" placeholder="02:30" class="w-20 px-2 py-1 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] font-mono text-[11px] text-center text-ink dark:text-ink-dark focus:outline-none" title="Thời lượng clip" />
+ </div>
+ <input id="formVideoUrl" type="url" placeholder="Dán link youtube.com/watch?v=..., youtu.be/... hoặc drive.google.com/file/d/..." class="w-full px-3 py-2 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-xs text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
+ <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+ 
+ <button id="btnClearFormVideo" type="button" class="hidden font-mono text-[11px] text-crimson dark:text-crimson-dark hover:underline">Gỡ video</button>
+ </div>
+ <div id="formVideoPreviewWrap" class="hidden pt-2">
+ <div id="formVideoPreviewBox" class="aspect-video w-full bg-[#0E1912] border border-hairline dark:border-hairline-dark overflow-hidden rounded-[2px]"></div>
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Link ảnh bìa (Tùy chọn)</label>
+ <input id="formImageUrl" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-xs text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
+ </div>
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Hoặc tải ảnh từ máy</label>
+ <input id="formImageFile" type="file" accept="image/*" class="w-full text-xs text-muted dark:text-muted-dark file:mr-3 file:py-1.5 file:px-3 file:border file:border-hairline dark:file:border-hairline-dark file:bg-surface dark:file:bg-surface-dark file:text-ink dark:file:text-ink-dark file:font-mono file:text-[11px] file:rounded-[2px] cursor-pointer" />
+ </div>
+ </div>
+
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Nội dung bài viết / Tóm tắt clip *</label>
+ <textarea id="formContent" rows="4" required placeholder="Nhập nội dung bài tuyên truyền hoặc tóm tắt ý chính của clip..." class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark leading-relaxed"></textarea>
+ </div>
+
+ <div id="scriptFieldsWrap" class="space-y-4 pt-3 border-t border-hairline dark:border-hairline-dark">
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-forest dark:text-forest-dark mb-1.5">English Script (Lời thoại Tiếng Anh)</label>
+ <textarea id="formEnScript" rows="3" placeholder="Good morning everyone. Today I would like to talk about..." class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark leading-relaxed"></textarea>
+ </div>
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Bản dịch Tiếng Việt (Tùy chọn)</label>
+ <textarea id="formViScript" rows="2" placeholder="Chào buổi sáng mọi người..." class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark leading-relaxed"></textarea>
+ </div>
+ </div>
+
+ <div class="flex items-center justify-end gap-3 pt-4 border-t border-hairline dark:border-hairline-dark">
+ <button id="btnCancelSubmit" type="button" class="px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark">Hủy</button>
+ <button id="btnSubmitFormAction" type="submit" class="px-6 py-2.5 bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-paper-dark text-paper font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
+ Gửi bài
+ </button>
+ </div>
+ </form>
+ </div>
+ </div>
+ </div>
+
+ <!-- ==================== MODAL 3: ADMIN LOGIN & PIN SETTINGS ==================== -->
+ <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
+ <div class="min-h-screen flex items-center justify-center p-4">
+ <div class="w-full max-w-md bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px]">
+ <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark px-6 h-14 flex items-center justify-between">
+ <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Đăng nhập Ban biên tập</span>
+ <button id="btnCloseAdminLogin" type="button" class="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark p-1" aria-label="Đóng">
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+ </button>
+ </div>
+
+ <form id="adminLoginForm" class="p-6 space-y-4">
+ <p class="text-xs text-muted dark:text-muted-dark leading-relaxed">
+ Ban biên tập có quyền duyệt bài cộng tác, đăng bài trực tiếp, ghim bài tiêu điểm, ghim hoặc xóa bình luận .
+ </p>
+ 
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Tên đăng nhập</label>
+ <input id="inputAdminName" type="text" autocomplete="username" required class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
+ </div>
+ <div>
+ <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Mật khẩu</label>
+ <input id="inputAdminPin" type="password" required placeholder="Nhập mật khẩu..." class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] font-mono text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
+ </div>
+ <p id="adminLoginError" class="hidden font-mono text-[11px] text-crimson dark:text-crimson-dark"></p>
+ <div class="flex items-center justify-end gap-3 pt-2">
+ <button id="btnCancelAdminLogin" type="button" class="px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark">Hủy</button>
+ <button type="submit" class="px-5 py-2 bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark hover:bg-forest dark:hover:bg-forest-dark font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
+ Xác nhận
+ </button>
+ </div>
+ </form>
+ </div>
+ </div>
+ </div>
+
+ <!-- Change PIN Modal -->
+ <div id="pinSettingsModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
+ <div class="min-h-screen flex items-center justify-center p-4">
+ <div class="w-full max-w-md bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px]">
+ <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark px-6 h-14 flex items-center justify-between">
+ <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Đổi mật khẩu</span>
+ <button id="btnClosePinSettings" type="button" class="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark p-1">
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+ </button>
+ </div>
+ <form id="pinSettingsForm" class="p-6 space-y-4">
+ <div>
+ <input id="inputOldPin" type="password" required placeholder="Mật khẩu hiện tại" class="w-full px-3 py-2 border rounded text-sm" />
+ <input id="inputNewPin" type="password" minlength="8" required placeholder="Mật khẩu mới (từ 8 ký tự)" class="w-full px-3 py-2 border rounded text-sm" />
+ </div>
+ <div class="flex items-center justify-end gap-3 pt-2">
+ <button id="btnCancelPinSettings" type="button" class="px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">Hủy</button>
+ <button type="submit" class="px-5 py-2 bg-forest text-paper font-mono text-[11px] uppercase tracking-wider rounded-[2px]">Lưu mật khẩu</button>
+ </div>
+ </form>
+ </div>
+ </div>
+ </div>
+
+ <!-- ==================== MODAL 4: ADMIN MODERATION QUEUE DRAWER ==================== -->
+ <div id="moderationModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
+ <div class="min-h-screen flex items-start justify-center p-0 sm:p-6">
+ <div class="w-full max-w-3xl bg-paper dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
+ <div class="sticky top-0 z-10 bg-surface dark:bg-surface-dark border-b border-hairline dark:border-hairline-dark px-5 sm:px-7 h-14 flex items-center justify-between">
+ <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Hàng đợi kiểm duyệt bài học sinh</span>
+ <button id="btnCloseModeration" type="button" class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark">
+ <span>Đóng</span>
+ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+ </button>
+ </div>
+ <div id="moderationList" class="p-5 sm:p-7 space-y-6">
+ <!-- Rendered by JS -->
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ==================== TOAST NOTIFICATION ==================== -->
+ <div id="toastBox" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+ <!-- ==================== APPLICATION SCRIPT ==================== -->
+ <script>
+ // DÁN LINK WEB APP (kết thúc bằng /exec) VÀO ĐÂY
+ const API_URL = 'https://script.google.com/macros/s/AKfycbz-djjvQ7nOtRhNEwM1DNbmgW2dnUKkhU2kgw3tcAtv3JR6jdfJdLbuPs_TKKudNQprKw/exec';
+
+ const STORAGE = {
+ POSTS: 'songxanh_v4_posts',
+ COMMENTS: 'songxanh_v4_comments',
+ LIKES: 'songxanh_v4_likes',
+ COMMENT_UPVOTES: 'songxanh_v4_comment_upvotes',
+ THEME: 'songxanh_v4_theme',
+ ADMIN_PIN: 'songxanh_v4_admin_pin',
+ ADMIN_SESSION: 'songxanh_v4_admin_session',
+ MOD_MODE: 'songxanh_v4_mod_mode',
+ VIEWER_PROFILE: 'songxanh_v4_viewer_profile',
+ SHEETS_URL: 'songxanh_v4_sheets_url',
+ };
+
+ const CATEGORY_LABELS = {
+ 'english-clip': 'CLIP TIẾNG ANH',
+ 'plastic': 'GIẢM NHỰA',
+ 'energy': 'NĂNG LƯỢNG',
+ 'water': 'TIẾT KIỆM NƯỚC',
+ 'green-food': 'ĂN XANH & THỰC PHẨM',
+ 'recycle': 'TÁI CHẾ & SÁNG TẠO',
+ 'campus': 'GÓC HỌC ĐƯỜNG',
+ 'biodiversity': 'THIÊN NHIÊN & CÂY XANH',
+ };
+
+ const FALLBACK_BG = 'linear-gradient(135deg, #213026 0%, #0E1912 100%)';
+
+ const SEED_POSTS = [], SEED_COMMENTS = [];
+
+ // Application State
+ let state = {
+ posts: [],
+ comments: [],
+ likedPosts: new Set(),
+ upvotedComments: new Set(),
+ filter: 'all',
+ search: '',
+ isAdmin: false,
+ adminName: 'Ban Biên Tập',
+ adminPin: '2026',
+ moderationEnabled: true,
+ sheetsUrl: '',
+ activeReaderPostId: null,
+ replyingToCommentId: null,
+ tempVideoBlob: '',
+ tempImageDataUrl: '',
+ speechRate: 1.0,
+ isSpeaking: false,
+ };
+
+ // ==================== UTILITIES ====================
+ function esc(str) {
+ if (!str) return '';
+ return String(str)
+ .replace(/&/g, '&amp;')
+ .replace(/</g, '&lt;')
+ .replace(/>/g, '&gt;')
+ .replace(/"/g, '&quot;')
+ .replace(/'/g, '&#039;');
+ }
+
+ function showToast(msg) {
+ const box = document.getElementById('toastBox');
+ const el = document.createElement('div');
+ el.className = 'pointer-events-auto px-4 py-2.5 bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark font-mono text-[11px] uppercase tracking-wider rounded-[2px] border border-hairline/20 transition-opacity duration-200';
+ el.textContent = msg;
+ box.appendChild(el);
+ setTimeout(() => {
+ el.classList.add('opacity-0');
+ setTimeout(() => el.remove(), 220);
+ }, 2800);
+ }
+
+ function copyText(text) {
+ const ta = document.createElement('textarea');
+ ta.value = text;
+ ta.style.position = 'fixed';
+ ta.style.opacity = '0';
+ document.body.appendChild(ta);
+ ta.select();
+ try {
+ document.execCommand('copy');
+ showToast('Đã sao chép vào bộ nhớ tạm');
+ } catch (e) {
+ showToast('Không thể sao chép tự động');
+ }
+ ta.remove();
+ }
+
+ function formatNowDate() {
+ const d = new Date();
+ return `${String(d.getDate()).padStart(2, '0')} THG ${d.getMonth() + 1}, ${d.getFullYear()}`;
+ }
+
+ function formatNowTime() {
+ const d = new Date();
+ return `${String(d.getDate()).padStart(2, '0')} THG ${d.getMonth() + 1} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+ }
+
+ // ==================== VIDEO PARSER ====================
+ function parseVideoUrl(url) {
+ if (!url || typeof url !== 'string') return null;
+ const u = url.trim();
+ if (!u) return null;
+ if (u.startsWith('blob:') || /\.(mp4|webm)(\?.*)?$/i.test(u)) {
+ return { kind: 'direct', src: u, label: 'MP4' };
+ }
+ const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+ if (yt && yt[1]) {
+ return { kind: 'iframe', src: `https://www.youtube.com/embed/${yt[1]}?rel=0`, label: 'YOUTUBE' };
+ }
+ const gd = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+ if (gd && gd[1]) {
+ return { kind: 'iframe', src: `https://drive.google.com/file/d/${gd[1]}/preview`, label: 'DRIVE' };
+ }
+ return null;
+ }
+
+ function renderVideoPlayer(url) {
+ const parsed = parseVideoUrl(url);
+ if (!parsed) return '';
+ if (parsed.kind === 'direct') {
+ return `<video controls playsinline class="w-full h-full object-cover bg-black"><source src="${esc(parsed.src)}" /></video>`;
+ }
+ return `<iframe src="${esc(parsed.src)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="Video"></iframe>`;
+ }
+
+ function resizeImageToDataUrl(file, maxW = 640) {
+ return new Promise((resolve) => {
+ const reader = new FileReader();
+ reader.onload = (e) => {
+ const img = new Image();
+ img.onload = () => {
+ const scale = Math.min(1, maxW / img.width);
+ const canvas = document.createElement('canvas');
+ canvas.width = Math.round(img.width * scale);
+ canvas.height = Math.round(img.height * scale);
+ canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+ let q = 0.75, out = canvas.toDataURL('image/jpeg', q);
+ while (out.length > 25000) {
+ if (q > 0.4) q -= 0.1; else { canvas.width *= 0.8; canvas.height *= 0.8; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); }
+ out = canvas.toDataURL('image/jpeg', q);
+ }
+ resolve(out);
+ };
+ img.onerror = () => resolve('');
+ img.src = e.target.result;
+ };
+ reader.onerror = () => resolve('');
+ reader.readAsDataURL(file);
+ });
+ }
+
+ // ==================== WEB SPEECH API (ENGLISH TTS) ====================
+ function stopTTS() {
+ if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+ state.isSpeaking = false;
+ }
+
+ function toggleTTS(text, btnEl) {
+ if (!('speechSynthesis' in window)) {
+ showToast('Trình duyệt không hỗ trợ đọc giọng nói');
+ return;
+ }
+ if (state.isSpeaking) {
+ stopTTS();
+ if (btnEl) btnEl.textContent = 'Nghe đọc mẫu EN';
+ return;
+ }
+ stopTTS();
+ const utt = new SpeechSynthesisUtterance(text);
+ utt.lang = 'en-US';
+ utt.rate = state.speechRate;
+ const voices = window.speechSynthesis.getVoices();
+ const en = voices.find(v => v.lang.startsWith('en-US')) || voices.find(v => v.lang.startsWith('en'));
+ if (en) utt.voice = en;
+ utt.onstart = () => {
+ state.isSpeaking = true;
+ if (btnEl) btnEl.textContent = 'Dừng đọc';
+ };
+ utt.onend = utt.onerror = () => {
+ state.isSpeaking = false;
+ if (btnEl) btnEl.textContent = 'Nghe đọc mẫu EN';
+ };
+ window.speechSynthesis.speak(utt);
+ }
+
+ // ==================== PERSISTENCE & SHEETS SYNC ====================
+ function initTheme() {
+ const saved = localStorage.getItem(STORAGE.THEME);
+ if (saved === 'dark') {
+ document.documentElement.classList.add('dark');
+ document.getElementById('themeLabel').textContent = 'Sáng';
+ } else {
+ document.documentElement.classList.remove('dark');
+ document.getElementById('themeLabel').textContent = 'Tối';
+ }
+ }
+
+ function loadStorage() {
+ const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+ state.posts = get(STORAGE.POSTS, []);
+ state.comments = get(STORAGE.COMMENTS, []);
+ state.likedPosts = new Set(get(STORAGE.LIKES, []));
+ state.upvotedComments = new Set(get(STORAGE.COMMENT_UPVOTES, []));
+ let s = null; try { s = JSON.parse(sessionStorage.getItem(STORAGE.ADMIN_SESSION)); } catch (e) {}
+ if (s) Object.assign(state, { isAdmin: true, token: s.token, adminName: s.name, role: s.role });
+ }
+
+ function savePosts() {
+ try {
+ const clean = state.posts.filter(p => p.status === 'approved').map(p => ({
+ ...p,
+ videoUrl: p.videoUrl && p.videoUrl.startsWith('blob:') ? '' : p.videoUrl
+ }));
+ localStorage.setItem(STORAGE.POSTS, JSON.stringify(clean));
+ } catch (e) {}
+ }
+
+ function saveComments() {
+ try { localStorage.setItem(STORAGE.COMMENTS, JSON.stringify(state.comments)); } catch (e) {}
+ }
+
+ function saveLikes() {
+ try {
+ localStorage.setItem(STORAGE.LIKES, JSON.stringify([...state.likedPosts]));
+ localStorage.setItem(STORAGE.COMMENT_UPVOTES, JSON.stringify([...state.upvotedComments]));
+ } catch (e) {}
+ }
+
+ function saveAdminSession() {
+ try {
+ if (state.isAdmin) sessionStorage.setItem(STORAGE.ADMIN_SESSION, JSON.stringify({ token: state.token, name: state.adminName, role: state.role }));
+ else sessionStorage.removeItem(STORAGE.ADMIN_SESSION);
+ } catch (e) {}
+ }
+
+ function getViewerProfile() {
+ try {
+ return JSON.parse(localStorage.getItem(STORAGE.VIEWER_PROFILE) || '{"name":"","className":""}');
+ } catch (e) {
+ return { name: '', className: '' };
+ }
+ }
+
+ function saveViewerProfile(name, className) {
+ try {
+ localStorage.setItem(STORAGE.VIEWER_PROFILE, JSON.stringify({ name, className }));
+ } catch (e) {}
+ }
+
+ async function api(payload) {
+ if (!API_URL) throw new Error('Trang chưa kết nối Google Sheets');
+ const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...payload, token: state.token || '' }) });
+ const data = await res.json();
+ if (!data.ok) throw new Error(data.error || 'Máy chủ từ chối yêu cầu');
+ return data;
+ }
+
+ async function syncSheetsPost(payload) {
+ try { return await api(payload); }
+ catch (e) { showToast(e.message); if (API_URL) fetchFromSheets(); return null; }
+ }
+
+ async function fetchFromSheets() {
+ if (!API_URL) return;
+ const loader = document.getElementById('syncLoading');
+ loader.classList.remove('hidden');
+ try {
+ const d = await api({ action: 'list' });
+ state.posts = d.posts; state.comments = d.comments; state.moderationEnabled = d.moderation;
+ if (state.isAdmin && !d.me) { state.isAdmin = false; state.token = ''; saveAdminSession(); showToast('Hết phiên, hãy đăng nhập lại'); }
+ savePosts(); saveComments();
+ } catch (e) { showToast('Không tải được dữ liệu từ Google Sheets'); }
+ finally {
+ loader.classList.add('hidden'); renderAll();
+ if (state.activeReaderPostId) renderCommentsSection(state.activeReaderPostId);
+ }
+ }
+
+ // ==================== ROLE & HEADER UI ====================
+ function renderRoleUI() {
+ const roleDot = document.getElementById('roleDot');
+ const roleBadgeText = document.getElementById('roleBadgeText');
+ const adminAuthLabel = document.getElementById('adminAuthLabel');
+ const primarySubmitLabel = document.getElementById('primarySubmitLabel');
+ const adminBar = document.getElementById('adminCommandBar');
+ const adminActiveName = document.getElementById('adminActiveName');
+ const pendingCountBadge = document.getElementById('pendingCountBadge');
+ const modLabel = document.getElementById('moderationModeLabel');
+ document.getElementById('btnToggleModerationMode').classList.toggle('hidden', state.role !== 'admin');
+
+ const pendingCount = state.posts.filter(p => p.status === 'pending').length;
+
+ if (state.isAdmin) {
+ roleDot.className = 'w-1.5 h-1.5 rounded-full bg-forest dark:bg-forest-dark';
+ roleBadgeText.textContent = 'VAI TRÒ: BAN BIÊN TẬP';
+ adminAuthLabel.textContent = 'Đăng xuất';
+ primarySubmitLabel.textContent = '+ Đăng bài ngay';
+ adminBar.classList.remove('hidden');
+ adminActiveName.textContent = `BAN BIÊN TẬP: ${state.adminName.toUpperCase()}`;
+ } else {
+ roleDot.className = 'w-1.5 h-1.5 rounded-full bg-muted dark:bg-muted-dark';
+ roleBadgeText.textContent = 'VAI TRÒ: ĐỘC GIẢ';
+ adminAuthLabel.textContent = 'Đăng nhập Ban biên tập';
+ primarySubmitLabel.textContent = 'Gửi bài cộng tác';
+ adminBar.classList.add('hidden');
+ }
+
+ pendingCountBadge.textContent = String(pendingCount);
+ modLabel.textContent = state.moderationEnabled ? 'BẬT' : 'TẮT';
+ 
+ }
+
+ // ==================== RENDERING CONTENT ====================
+ function getCommentCount(postId) {
+ return state.comments.filter(c => c.postId === postId).length;
+ }
+
+ function renderImgTag(url, alt, extraClass = '') {
+ if (!url) {
+ return `<div class="w-full h-full flex items-center justify-center font-mono text-[11px] uppercase tracking-widest text-paper/60" style="background:${FALLBACK_BG}">SỐNG XANH</div>`;
+ }
+ return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='${FALLBACK_BG}';" class="w-full h-full object-cover ${extraClass}" />`;
+ }
+
+ function renderLeadStory() {
+ const container = document.getElementById('leadStoryContainer');
+ const approved = state.posts.filter(p => p.status === 'approved');
+ const lead = approved.find(p => p.pinned) || approved[0];
+ if (!lead) {
+ container.innerHTML = '';
+ return;
+ }
+
+ const isClip = lead.type === 'english-clip';
+ const cCount = getCommentCount(lead.id);
+
+ container.innerHTML = `
+ <div class="lg:col-span-7 py-8 lg:py-10 lg:pr-10 lg:border-r border-hairline dark:border-hairline-dark">
+ <div data-open-id="${esc(lead.id)}" class="js-open-reader group relative aspect-video w-full overflow-hidden rounded-[2px] border border-hairline dark:border-hairline-dark bg-[#0E1912] cursor-pointer">
+ ${renderImgTag(lead.imageUrl, lead.title, 'group-hover:scale-[1.02] transition-transform duration-500')}
+ <div class="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors"></div>
+
+ <span class="absolute top-3 left-3 px-2.5 py-1 bg-ink/90 text-paper font-mono text-[10px] uppercase tracking-widest rounded-[2px]">
+ ${lead.pinned ? 'TIÊU ĐIỂM ĐƯỢC GHIM · ' : ''}${isClip ? 'CLIP TIẾNG ANH' : esc(catText(lead.category))}
+ </span>
+
+ ${lead.duration ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 bg-ink/90 text-paper font-mono text-[11px] rounded-[2px]">${esc(lead.duration)}</span>` : ''}
+
+ ${isClip ? `
+ <div class="absolute inset-0 flex items-center justify-center">
+ <div class="w-14 h-14 rounded-full bg-paper/95 text-ink flex items-center justify-center border border-hairline group-hover:scale-105 transition-transform">
+ <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+ </div>
+ </div>
+ ` : ''}
+ </div>
+ </div>
+
+ <div class="lg:col-span-5 py-6 lg:py-10 lg:pl-10 flex flex-col justify-between gap-6">
+ <div class="space-y-4">
+ <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">
+ <span class="text-forest dark:text-forest-dark font-semibold">${isClip ? 'VIDEO · EN' : esc(catText(lead.category))}</span>
+ <span>/</span>
+ <span>${esc(lead.date)}</span>
+ ${lead.authorRole === 'admin' ? '<span class="px-1.5 py-0.5 border border-forest dark:border-forest-dark text-forest dark:text-forest-dark text-[10px] rounded-[2px]">BAN BIÊN TẬP</span>' : ''}
+ </div>
+
+ <h1 data-open-id="${esc(lead.id)}" class="js-open-reader font-serif text-3xl sm:text-4xl font-medium tracking-[-0.02em] leading-[1.15] text-ink dark:text-ink-dark hover:text-forest dark:hover:text-forest-dark cursor-pointer transition-colors">
+ ${esc(lead.title)}
+ </h1>
+
+ <p class="text-sm text-muted dark:text-muted-dark leading-relaxed">
+ ${esc(lead.content.split('\n')[0])}
+ </p>
+ </div>
+
+ <div class="space-y-4 pt-4 border-t border-hairline dark:border-hairline-dark">
+ <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">
+ <span><strong class="text-ink dark:text-ink-dark">${esc(lead.author)}</strong> · ${esc(lead.className)}</span>
+ <span>${cCount} bình luận</span>
+ </div>
+
+ <div class="flex flex-wrap items-center gap-3">
+ <button type="button" data-open-id="${esc(lead.id)}" class="js-open-reader px-5 py-2.5 bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-paper-dark text-paper font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
+ Đọc bài &amp; Bình luận
+ </button>
+ ${state.isAdmin ? `
+ <button type="button" data-pin-post="${esc(lead.id)}" class="js-pin-post px-3 py-2.5 border border-hairline dark:border-hairline-dark hover:border-ink dark:hover:border-ink-dark font-mono text-[11px] uppercase tracking-wider rounded-[2px]">
+ ${lead.pinned ? 'Bỏ ghim' : 'Ghim tiêu điểm'}
+ </button>
+ <button type="button" data-del-post="${esc(lead.id)}" class="js-del-post px-3 py-2.5 border border-crimson/40 text-crimson dark:text-crimson-dark hover:border-crimson font-mono text-[11px] uppercase tracking-wider rounded-[2px]">
+ Xóa bài
+ </button>
+ ` : ''}
+ </div>
+ </div>
+ </div>
+ `;
+ }
+
+ function renderCinemaBand() {
+ const grid = document.getElementById('cinemaGrid');
+ const clips = state.posts.filter(p => p.status === 'approved' && p.type === 'english-clip').slice(0, 3);
+
+ grid.innerHTML = clips.map((clip, idx) => {
+ const parsed = parseVideoUrl(clip.videoUrl);
+ const cCount = getCommentCount(clip.id);
+ return `
+ <article data-open-id="${esc(clip.id)}" class="js-open-reader group cursor-pointer py-6 md:py-0 ${idx > 0 ? 'border-t md:border-t-0 border-[#27392D] md:pl-7' : ''} ${idx < clips.length - 1 ? 'md:pr-7' : ''} flex flex-col justify-between gap-4">
+ <div class="space-y-4">
+ <div class="relative aspect-video w-full overflow-hidden rounded-[2px] border border-[#27392D] bg-[#16251C]">
+ ${renderImgTag(clip.imageUrl, clip.title, 'opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500')}
+ <div class="absolute inset-0 flex items-center justify-center">
+ <div class="w-11 h-11 rounded-full border border-[#E9F3EA]/70 bg-[#0E1912]/70 text-[#E9F3EA] flex items-center justify-center group-hover:bg-[#62B082] group-hover:text-[#0E1912] group-hover:border-[#62B082] transition-colors">
+ <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+ </div>
+ </div>
+ ${parsed ? `<span class="absolute top-2 left-2 px-1.5 py-0.5 bg-[#0E1912]/90 font-mono text-[10px] text-[#62B082] rounded-[2px]">${parsed.label}</span>` : ''}
+ ${clip.duration ? `<span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-[#0E1912]/90 font-mono text-[10px] text-[#E9F3EA] rounded-[2px]">${esc(clip.duration)}</span>` : ''}
+ </div>
+
+ <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#9DB5A5]">
+ <span class="text-[#62B082]">EN · SPEAKING</span>
+ <span>·</span>
+ <span>${esc(catText(clip.category))}</span>
+ </div>
+
+ <h3 class="font-serif text-xl font-medium leading-snug text-[#E9F3EA] group-hover:underline underline-offset-4 decoration-[#E9F3EA]/40">
+ ${esc(clip.title)}
+ </h3>
+ </div>
+
+ <div class="pt-3 border-t border-[#27392D] flex items-center justify-between font-mono text-[11px] text-[#9DB5A5]">
+ <span>${esc(clip.author)} · ${esc(clip.className)}</span>
+ <span>${cCount} bình luận</span>
+ </div>
+ </article>
+ `;
+ }).join('');
+ }
+
+ function renderMainFeed() {
+ const grid = document.getElementById('editorialFeedGrid');
+ const empty = document.getElementById('emptyFeedState');
+ const countEl = document.getElementById('feedCount');
+ const q = state.search.trim().toLowerCase();
+
+ const filtered = state.posts.filter(p => {
+ if (p.status !== 'approved') return false;
+ const matchFilter =
+ state.filter === 'all' ||
+ (state.filter === 'english-clip' && p.type === 'english-clip') ||
+ p.category === state.filter;
+ if (!matchFilter) return false;
+ if (!q) return true;
+ return [p.title, p.author, p.className, p.content, p.enScript].join(' ').toLowerCase().includes(q);
+ });
+
+ countEl.textContent = `${filtered.length} bài`;
+
+ if (!filtered.length) {
+ grid.innerHTML = '';
+ empty.classList.remove('hidden');
+ return;
+ }
+
+ empty.classList.add('hidden');
+ grid.innerHTML = filtered.map(post => {
+ const isClip = post.type === 'english-clip';
+ const isLiked = state.likedPosts.has(post.id);
+ const cCount = getCommentCount(post.id);
+ return `
+ <article class="flex flex-col justify-between pb-8 border-b border-hairline dark:border-hairline-dark">
+ <div class="space-y-3.5">
+ <div data-open-id="${esc(post.id)}" class="js-open-reader group relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-hairline dark:border-hairline-dark bg-[#0E1912] cursor-pointer">
+ ${renderImgTag(post.imageUrl, post.title, 'group-hover:scale-[1.03] transition-transform duration-500')}
+ ${isClip ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-ink/90 text-paper font-mono text-[10px] uppercase tracking-wider rounded-[2px]">VIDEO · EN</span>` : ''}
+ ${post.pinned ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-forest text-paper font-mono text-[10px] uppercase tracking-wider rounded-[2px]">GHIM</span>` : ''}
+ </div>
+
+ <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted dark:text-muted-dark">
+ <span class="sx-cat-pill">
+ ${isClip ? 'CLIP TIẾNG ANH' : esc(catText(post.category))}
+ </span>
+ <span>${esc(post.date)}</span>
+ </div>
+
+ <h3 data-open-id="${esc(post.id)}" class="js-open-reader font-serif text-xl font-medium leading-snug text-ink dark:text-ink-dark hover:text-forest dark:hover:text-forest-dark cursor-pointer transition-colors">
+ ${esc(post.title)}
+ </h3>
+
+ <p class="text-xs text-muted dark:text-muted-dark leading-relaxed line-clamp-2">
+ ${esc(post.content)}
+ </p>
+ </div>
+
+ <div class="pt-4 mt-4 border-t border-hairline/70 dark:border-hairline-dark/70 space-y-3">
+ <div class="flex items-center justify-between font-mono text-[11px] text-muted dark:text-muted-dark">
+ <span class="truncate pr-2">
+ ${esc(post.author)} · ${esc(post.className)}
+ ${post.authorRole === 'admin' ? ' · <strong class="text-forest dark:text-forest-dark">BBT</strong>' : ''}
+ </span>
+ <div class="flex items-center gap-3 shrink-0">
+ <button type="button" data-like-id="${esc(post.id)}" class="js-like-post inline-flex items-center gap-1 ${isLiked ? 'text-forest dark:text-forest-dark font-semibold' : 'hover:text-ink dark:hover:text-ink-dark'} transition-colors">
+ <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+ <span>${Number(post.likes) || 0}</span>
+ </button>
+ <button type="button" data-open-id="${esc(post.id)}" class="js-open-reader hover:text-ink dark:hover:text-ink-dark">
+ ${cCount} bình luận
+ </button>
+ </div>
+ </div>
+
+ ${state.isAdmin ? `
+ <div class="pt-2 border-t border-hairline dark:border-hairline-dark flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
+ <button type="button" data-pin-post="${esc(post.id)}" class="js-pin-post text-forest dark:text-forest-dark hover:underline">
+ ${post.pinned ? 'Bỏ ghim tiêu điểm' : 'Ghim tiêu điểm'}
+ </button>
+ <button type="button" data-del-post="${esc(post.id)}" class="js-del-post text-crimson dark:text-crimson-dark hover:underline">
+ Xóa bài
+ </button>
+ </div>
+ ` : ''}
+ </div>
+ </article>
+ `;
+ }).join('');
+ }
+
+ const catText = c => CATEGORY_LABELS[c] || String(c || 'Khác').toUpperCase();
+ function toCategory(v) {
+ const t = v.trim().replace(/\s+/g, ' '), u = t.toUpperCase();
+ const key = Object.keys(CATEGORY_LABELS).find(k => CATEGORY_LABELS[k] === u || (EN[CATEGORY_LABELS[k].toLowerCase()] || '').toUpperCase() === u);
+ return key || u;
+ }
+ function renderTabs() {
+ const used = state.posts.filter(p => p.status === 'approved').map(p => p.category);
+ const cats = [...new Set([...Object.keys(CATEGORY_LABELS), ...used])].filter(Boolean);
+ const list = ['all', ...cats];
+ if (!list.includes(state.filter)) state.filter = 'all';
+ document.getElementById('filterTabs').innerHTML = list.map(c => `<button type="button" data-filter="${esc(c)}" class="filter-tab ${c === state.filter ? 'on' : ''}">${c === 'all' ? 'Tất cả' : esc(catText(c))}</button>`).join('');
+ document.getElementById('catList').innerHTML = cats.filter(c => c !== 'english-clip').map(c => `<option value="${esc(catText(c))}"></option>`).join('');
+ }
+
+ function renderAll() {
+ renderTabs();
+ const ok = state.posts.filter(p => p.status === 'approved');
+ document.getElementById('leadStorySection').classList.toggle('hidden', !ok.length);
+ document.getElementById('cinemaBand').classList.toggle('hidden', !ok.some(p => p.type === 'english-clip'));
+ document.querySelector('#emptyFeedState p').textContent = ok.length ? 'Không tìm thấy bài viết phù hợp.' : 'Chưa có bài viết nào. Hãy gửi bài đầu tiên!';
+ document.querySelector('#emptyFeedState p + p').classList.toggle('hidden', !ok.length);
+ renderRoleUI();
+ renderLeadStory();
+ renderCinemaBand();
+ renderMainFeed();
+ }
+
+ // ==================== READER MODAL & FULL COMMENTS SYSTEM ====================
+ function openReader(postId) {
+ const post = state.posts.find(p => p.id === postId);
+ if (!post) return;
+
+ state.activeReaderPostId = postId;
+ state.replyingToCommentId = null;
+ stopTTS();
+
+ const isClip = post.type === 'english-clip';
+ const isLiked = state.likedPosts.has(post.id);
+ const hasVideo = Boolean(parseVideoUrl(post.videoUrl));
+
+ document.getElementById('readerMetaTop').textContent =
+ `${isClip ? 'CLIP TIẾNG ANH' : catText(post.category)} · ${post.date} · ${post.className}`;
+
+ const mediaHtml = hasVideo
+ ? `<div class="aspect-video w-full bg-black border border-hairline dark:border-hairline-dark rounded-[2px] overflow-hidden">${renderVideoPlayer(post.videoUrl)}</div>`
+ : `<div class="aspect-[16/9] w-full bg-[#0E1912] border border-hairline dark:border-hairline-dark rounded-[2px] overflow-hidden">${renderImgTag(post.imageUrl, post.title)}</div>`;
+
+ const bilingualSection = (post.enScript || post.viScript) ? `
+ <div class="border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px]">
+ <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-hairline dark:border-hairline-dark">
+ <div class="flex items-center gap-5 font-mono text-[11px] uppercase tracking-wider">
+ <button type="button" data-script-tab="en" class="script-tab pb-0.5 border-b-2 border-ink dark:border-ink-dark text-ink dark:text-ink-dark font-semibold">English Script</button>
+ ${post.viScript ? `<button type="button" data-script-tab="vi" class="script-tab pb-0.5 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark">Bản dịch Tiếng Việt</button>` : ''}
+ ${post.vocab && post.vocab.length ? `<button type="button" data-script-tab="vocab" class="script-tab pb-0.5 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark">Từ vựng trọng tâm</button>` : ''}
+ </div>
+
+ ${post.enScript ? `
+ <div class="flex items-center gap-2">
+ <div class="inline-flex border border-hairline dark:border-hairline-dark rounded-[2px] font-mono text-[10px]">
+ <button type="button" data-rate="0.8" class="tts-rate px-2 py-1 ${state.speechRate === 0.8 ? 'bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark' : 'text-muted dark:text-muted-dark'}">0.8x</button>
+ <button type="button" data-rate="1" class="tts-rate px-2 py-1 border-x border-hairline dark:border-hairline-dark ${state.speechRate === 1 ? 'bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark' : 'text-muted dark:text-muted-dark'}">1.0x</button>
+ <button type="button" data-rate="1.15" class="tts-rate px-2 py-1 ${state.speechRate === 1.15 ? 'bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark' : 'text-muted dark:text-muted-dark'}">1.15x</button>
+ </div>
+ <button id="btnReaderTTS" type="button" class="px-3 py-1 bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-paper-dark text-paper font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
+ Nghe đọc mẫu EN
+ </button>
+ </div>
+ ` : ''}
+ </div>
+
+ <div class="p-5 sm:p-6">
+ <div id="tabPanelEn" class="font-serif text-base sm:text-lg leading-relaxed text-ink dark:text-ink-dark whitespace-pre-line">${esc(post.enScript || '')}</div>
+ <div id="tabPanelVi" class="hidden text-sm sm:text-base leading-relaxed text-muted dark:text-muted-dark whitespace-pre-line">${esc(post.viScript || '')}</div>
+ <div id="tabPanelVocab" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+ ${(post.vocab || []).map(v => `
+ <div class="p-3 border border-hairline dark:border-hairline-dark bg-paper dark:bg-paper-dark rounded-[2px]">
+ <div class="font-mono text-xs font-semibold text-forest dark:text-forest-dark">${esc(v.word)}</div>
+ <div class="text-xs text-muted dark:text-muted-dark mt-0.5">${esc(v.meaning)}</div>
+ </div>
+ `).join('')}
+ </div>
+ </div>
+ </div>
+ ` : '';
+
+ document.getElementById('readerContent').innerHTML = `
+ <header class="space-y-3">
+ <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">
+ <span>Tác giả: <strong class="text-ink dark:text-ink-dark">${esc(post.author)}</strong> · ${esc(post.className)}</span>
+ ${post.authorRole === 'admin' ? '<span class="px-1.5 py-0.5 border border-forest dark:border-forest-dark text-forest dark:text-forest-dark text-[10px] rounded-[2px]">BAN BIÊN TẬP</span>' : ''}
+ </div>
+ <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-[-0.02em] leading-tight text-ink dark:text-ink-dark">
+ ${esc(post.title)}
+ </h1>
+ </header>
+
+ ${mediaHtml}
+
+ <div class="text-sm sm:text-base leading-relaxed text-ink/90 dark:text-ink-dark/90 whitespace-pre-line">
+ ${esc(post.content)}
+ </div>
+
+ ${bilingualSection}
+
+ <!-- Post Footer Actions -->
+ <div class="pt-6 border-t border-hairline dark:border-hairline-dark flex flex-wrap items-center justify-between gap-4">
+ <div class="flex flex-wrap items-center gap-3">
+ <button id="btnReaderLike" type="button" class="inline-flex items-center gap-2 px-4 py-2 border border-hairline dark:border-hairline-dark rounded-[2px] font-mono text-[11px] uppercase tracking-wider ${isLiked ? 'text-forest dark:text-forest-dark border-forest dark:border-forest-dark' : 'text-ink dark:text-ink-dark hover:border-ink dark:hover:border-ink-dark'} transition-colors">
+ <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+ <span>Hữu ích (${Number(post.likes) || 0})</span>
+ </button>
+ <button id="btnReaderShare" type="button" class="px-4 py-2 border border-hairline dark:border-hairline-dark hover:border-ink dark:hover:border-ink-dark text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark font-mono text-[11px] uppercase tracking-wider rounded-[2px]">
+ Sao chép tóm tắt
+ </button>
+ </div>
+
+ ${state.isAdmin ? `
+ <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider">
+ <button id="btnReaderPin" type="button" class="text-forest dark:text-forest-dark hover:underline">
+ ${post.pinned ? 'Bỏ ghim tiêu điểm' : 'Ghim tiêu điểm'}
+ </button>
+ <button id="btnReaderDelete" type="button" class="text-crimson dark:text-crimson-dark hover:underline">
+ Xóa bài
+ </button>
+ </div>
+ ` : ''}
+ </div>
+
+ <!-- DEDICATED COMMENTS & DISCUSSION SECTION -->
+ <section id="commentsSection" class="pt-8 border-t-2 border-ink dark:border-ink-dark space-y-6">
+ <!-- Rendered by renderCommentsSection() -->
+ </section>
+ `;
+
+ // Bind Reader Media & Script Controls
+ const ttsBtn = document.getElementById('btnReaderTTS');
+ if (ttsBtn && post.enScript) {
+ ttsBtn.addEventListener('click', () => toggleTTS(post.enScript, ttsBtn));
+ }
+
+ document.querySelectorAll('.tts-rate').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.speechRate = parseFloat(btn.dataset.rate);
+ document.querySelectorAll('.tts-rate').forEach(b => {
+ const active = parseFloat(b.dataset.rate) === state.speechRate;
+ b.className = `tts-rate px-2 py-1 ${b.dataset.rate === '1' ? 'border-x border-hairline dark:border-hairline-dark' : ''} ${active ? 'bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark' : 'text-muted dark:text-muted-dark'}`;
+ });
+ });
+ });
+
+ document.querySelectorAll('.script-tab').forEach(tab => {
+ tab.addEventListener('click', () => {
+ const t = tab.dataset.scriptTab;
+ document.querySelectorAll('.script-tab').forEach(el => {
+ const active = el.dataset.scriptTab === t;
+ el.className = `script-tab pb-0.5 border-b-2 ${active ? 'border-ink dark:border-ink-dark text-ink dark:text-ink-dark font-semibold' : 'border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark'}`;
+ });
+ document.getElementById('tabPanelEn').classList.toggle('hidden', t !== 'en');
+ const vi = document.getElementById('tabPanelVi');
+ if (vi) vi.classList.toggle('hidden', t !== 'vi');
+ const vc = document.getElementById('tabPanelVocab');
+ if (vc) vc.classList.toggle('hidden', t !== 'vocab');
+ });
+ });
+
+ document.getElementById('btnReaderLike').addEventListener('click', () => {
+ toggleLikePost(post.id);
+ openReader(post.id);
+ });
+
+ document.getElementById('btnReaderShare').addEventListener('click', () => {
+ copyText(`[SỐNG XANH] ${post.title} — ${post.author} (${post.className})\n${post.content.slice(0, 180)}...`);
+ });
+
+ if (state.isAdmin) {
+ document.getElementById('btnReaderPin').addEventListener('click', () => {
+ togglePinPost(post.id);
+ openReader(post.id);
+ });
+ document.getElementById('btnReaderDelete').addEventListener('click', () => {
+ deletePost(post.id);
+ closeReader();
+ });
+ }
+
+ renderCommentsSection(postId);
+
+ document.getElementById('readerModal').classList.remove('hidden');
+ document.body.style.overflow = 'hidden';
+ }
+
+ function renderCommentsSection(postId) {
+ const container = document.getElementById('commentsSection');
+ if (!container) return;
+
+ const allForPost = state.comments.filter(c => c.postId === postId);
+ const topLevel = allForPost
+ .filter(c => !c.parentId)
+ .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+ const profile = getViewerProfile();
+
+ const composerHtml = `
+ <form id="commentForm" class="p-4 sm:p-5 border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px] space-y-3">
+ <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
+ <span class="text-ink dark:text-ink-dark font-semibold">Viết bình luận mới</span>
+ <span class="px-2 py-0.5 border border-hairline dark:border-hairline-dark rounded-[2px] ${state.isAdmin ? 'text-forest dark:text-forest-dark border-forest dark:border-forest-dark' : 'text-muted dark:text-muted-dark'}">
+ ${state.isAdmin ? 'BAN BIÊN TẬP: ' + esc(state.adminName) : 'HỌC SINH / ĐỘC GIẢ'}
+ </span>
+ </div>
+
+ ${!state.isAdmin ? `
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <input id="commentAuthorInput" type="text" required value="${esc(profile.name)}" placeholder="Họ và tên của bạn *" class="px-3 py-2 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-xs text-ink dark:text-ink-dark focus:outline-none focus:border-forest" />
+ <input id="commentClassInput" type="text" required value="${esc(profile.className)}" placeholder="Lớp / Nhóm (VD: 11A2) *" class="px-3 py-2 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-xs text-ink dark:text-ink-dark focus:outline-none focus:border-forest" />
+ </div>
+ ` : ''}
+
+ <textarea id="commentTextInput" rows="2" required placeholder="Chia sẻ cảm nhận, góp ý phát âm hoặc câu hỏi của bạn..." class="w-full px-3 py-2 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest leading-relaxed"></textarea>
+
+ <div class="flex justify-end">
+ <button type="submit" class="px-5 py-2 bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark hover:bg-forest dark:hover:bg-forest-dark font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
+ Gửi bình luận
+ </button>
+ </div>
+ </form>
+ `;
+
+ const listHtml = topLevel.length ? topLevel.map(c => {
+ const replies = allForPost.filter(r => r.parentId === c.id);
+ return renderSingleComment(c, false, replies);
+ }).join('') : `
+ <div class="py-8 text-center border border-hairline dark:border-hairline-dark rounded-[2px] font-mono text-xs text-muted dark:text-muted-dark">
+ Chưa có bình luận nào. Hãy là người đầu tiên thảo luận về bài viết này.
+ </div>
+ `;
+
+ container.innerHTML = `
+ <div class="flex items-center justify-between">
+ <h2 class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">
+ BÌNH LUẬN &amp; THẢO LUẬN (${allForPost.length})
+ </h2>
+ </div>
+ ${composerHtml}
+ <div class="divide-y divide-hairline dark:divide-hairline-dark">${listHtml}</div>
+ `;
+
+ // Bind new comment submit
+ document.getElementById('commentForm').addEventListener('submit', (e) => {
+ e.preventDefault();
+ const text = document.getElementById('commentTextInput').value.trim();
+ if (!text) return;
+
+ let author = state.adminName;
+ let className = 'BAN BIÊN TẬP';
+ let role = 'admin';
+
+ if (!state.isAdmin) {
+ author = document.getElementById('commentAuthorInput').value.trim();
+ className = document.getElementById('commentClassInput').value.trim();
+ role = 'viewer';
+ saveViewerProfile(author, className);
+ }
+
+ const newComment = {
+ id: 'c-' + Date.now(),
+ postId,
+ parentId: null,
+ author,
+ className,
+ role,
+ pinned: false,
+ date: formatNowTime(),
+ text,
+ upvotes: 0
+ };
+
+ state.comments.push(newComment);
+ saveComments();
+ syncSheetsPost({ action: 'addComment', comment: newComment });
+ renderCommentsSection(postId);
+ renderAll();
+ showToast('Đã đăng bình luận');
+ });
+
+ // Bind reply form if open
+ const replyForm = document.getElementById('inlineReplyForm');
+ if (replyForm) {
+ replyForm.addEventListener('submit', (e) => {
+ e.preventDefault();
+ const text = document.getElementById('replyTextInput').value.trim();
+ if (!text) return;
+
+ let author = state.adminName;
+ let className = 'BAN BIÊN TẬP';
+ let role = 'admin';
+
+ if (!state.isAdmin) {
+ author = document.getElementById('replyAuthorInput').value.trim();
+ className = document.getElementById('replyClassInput').value.trim();
+ role = 'viewer';
+ saveViewerProfile(author, className);
+ }
+
+ const reply = {
+ id: 'c-' + Date.now(),
+ postId,
+ parentId: state.replyingToCommentId,
+ author,
+ className,
+ role,
+ pinned: false,
+ date: formatNowTime(),
+ text,
+ upvotes: 0
+ };
+
+ state.comments.push(reply);
+ state.replyingToCommentId = null;
+ saveComments();
+ syncSheetsPost({ action: 'addComment', comment: reply });
+ renderCommentsSection(postId);
+ renderAll();
+ showToast('Đã gửi câu trả lời');
+ });
+ }
+ }
+
+ function renderSingleComment(c, isReply, replies = []) {
+ const isUpvoted = state.upvotedComments.has(c.id);
+ const profile = getViewerProfile();
+ const showReplyForm = !isReply && state.replyingToCommentId === c.id;
+
+ return `
+ <div class="${isReply ? 'pl-5 sm:pl-8 pt-4 mt-4 border-l border-hairline dark:border-hairline-dark' : 'py-5'}">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+ <strong class="text-ink dark:text-ink-dark">${esc(c.author)}</strong>
+ <span class="text-muted dark:text-muted-dark">· ${esc(c.className)}</span>
+ <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider rounded-[2px] ${c.role === 'admin' ? 'bg-forest text-paper dark:bg-forest-dark dark:text-paper-dark font-semibold' : 'border border-hairline dark:border-hairline-dark text-muted dark:text-muted-dark'}">
+ ${c.role === 'admin' ? 'BAN BIÊN TẬP' : 'HỌC SINH'}
+ </span>
+ ${c.pinned ? '<span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider border border-forest dark:border-forest-dark text-forest dark:text-forest-dark rounded-[2px]">ĐƯỢC GHIM</span>' : ''}
+ </div>
+ <span class="font-mono text-[10px] text-muted dark:text-muted-dark">${esc(c.date)}</span>
+ </div>
+
+ <p class="mt-2 text-sm text-ink/90 dark:text-ink-dark/90 leading-relaxed whitespace-pre-line">${esc(c.text)}</p>
+
+ <div class="mt-3 flex flex-wrap items-center gap-4 font-mono text-[11px] text-muted dark:text-muted-dark">
+ <button type="button" data-upvote-comment="${esc(c.id)}" class="js-upvote-comment ${isUpvoted ? 'text-forest dark:text-forest-dark font-semibold' : 'hover:text-ink dark:hover:text-ink-dark'}">
+ Hữu ích (${Number(c.upvotes) || 0})
+ </button>
+ ${!isReply ? `
+ <button type="button" data-reply-comment="${esc(c.id)}" class="js-reply-comment hover:text-ink dark:hover:text-ink-dark">
+ Trả lời
+ </button>
+ ` : ''}
+ ${state.isAdmin && !isReply ? `
+ <button type="button" data-pin-comment="${esc(c.id)}" class="js-pin-comment text-forest dark:text-forest-dark hover:underline">
+ ${c.pinned ? 'Bỏ ghim' : 'Ghim bình luận'}
+ </button>
+ ` : ''}
+ ${state.isAdmin ? `
+ <button type="button" data-del-comment="${esc(c.id)}" class="js-del-comment text-crimson dark:text-crimson-dark hover:underline">
+ Xóa
+ </button>
+ ` : ''}
+ </div>
+
+ ${showReplyForm ? `
+ <form id="inlineReplyForm" class="mt-4 p-3.5 border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px] space-y-2.5">
+ ${!state.isAdmin ? `
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+ <input id="replyAuthorInput" type="text" required value="${esc(profile.name)}" placeholder="Họ và tên *" class="px-2.5 py-1.5 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-xs text-ink dark:text-ink-dark focus:outline-none" />
+ <input id="replyClassInput" type="text" required value="${esc(profile.className)}" placeholder="Lớp *" class="px-2.5 py-1.5 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-xs text-ink dark:text-ink-dark focus:outline-none" />
+ </div>
+ ` : ''}
+ <textarea id="replyTextInput" rows="2" required placeholder="Viết câu trả lời cho ${esc(c.author)}..." class="w-full px-2.5 py-1.5 bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-xs text-ink dark:text-ink-dark focus:outline-none"></textarea>
+ <div class="flex items-center justify-end gap-2">
+ <button type="button" id="btnCancelReply" class="px-3 py-1 font-mono text-[10px] uppercase text-muted dark:text-muted-dark">Hủy</button>
+ <button type="submit" class="px-3.5 py-1 bg-forest text-paper font-mono text-[10px] uppercase tracking-wider rounded-[2px]">Gửi trả lời</button>
+ </div>
+ </form>
+ ` : ''}
+
+ ${replies.length ? replies.map(r => renderSingleComment(r, true)).join('') : ''}
+ </div>
+ `;
+ }
+
+ function closeReader() {
+ stopTTS();
+ state.activeReaderPostId = null;
+ state.replyingToCommentId = null;
+ document.getElementById('readerModal').classList.add('hidden');
+ document.getElementById('readerContent').innerHTML = '';
+ document.body.style.overflow = '';
+ }
+
+ // ==================== ACTIONS (POSTS & COMMENTS) ====================
+ function toggleLikePost(id) {
+ const post = state.posts.find(p => p.id === id);
+ if (!post) return;
+ let delta = 1;
+ if (state.likedPosts.has(id)) {
+ state.likedPosts.delete(id);
+ post.likes = Math.max(0, (Number(post.likes) || 0) - 1);
+ delta = -1;
+ } else {
+ state.likedPosts.add(id);
+ post.likes = (Number(post.likes) || 0) + 1;
+ }
+ savePosts();
+ saveLikes();
+ syncSheetsPost({ action: 'toggleLike', id, delta });
+ renderAll();
+ }
+
+ function togglePinPost(id) {
+ if (!state.isAdmin) return;
+ state.posts.forEach(p => {
+ p.pinned = (p.id === id) ? !p.pinned : false;
+ });
+ savePosts();
+ syncSheetsPost({ action: 'togglePinPost', id });
+ renderAll();
+ showToast('Đã cập nhật bài ghim tiêu điểm');
+ }
+
+ function deletePost(id) {
+ if (!state.isAdmin) return;
+ state.posts = state.posts.filter(p => p.id !== id);
+ state.comments = state.comments.filter(c => c.postId !== id);
+ savePosts();
+ saveComments();
+ syncSheetsPost({ action: 'deletePost', id });
+ renderAll();
+ showToast('Đã xóa bài viết');
+ }
+
+ // ==================== MODERATION QUEUE (ADMIN ONLY) ====================
+ function renderModerationQueue() {
+ const list = document.getElementById('moderationList');
+ const pending = state.posts.filter(p => p.status === 'pending');
+
+ if (!pending.length) {
+ list.innerHTML = `
+ <div class="py-12 text-center border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px]">
+ <p class="font-serif text-xl text-ink dark:text-ink-dark">Không có bài viết nào đang chờ duyệt.</p>
+ <p class="text-xs text-muted dark:text-muted-dark mt-1">Các bài học sinh gửi mới sẽ xuất hiện tại đây khi bật chế độ kiểm duyệt.</p>
+ </div>
+ `;
+ return;
+ }
+
+ list.innerHTML = pending.map(p => {
+ const hasVideo = Boolean(parseVideoUrl(p.videoUrl));
+ return `
+ <div class="p-5 border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px] space-y-4">
+ <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">
+ <span class="text-forest dark:text-forest-dark font-semibold">${p.type === 'english-clip' ? 'CLIP TIẾNG ANH' : esc(catText(p.category))}</span>
+ <span>${esc(p.author)} · ${esc(p.className)} · ${esc(p.date)}</span>
+ </div>
+ <h3 class="font-serif text-2xl font-medium text-ink dark:text-ink-dark">${esc(p.title)}</h3>
+ ${hasVideo ? `<div class="aspect-video w-full bg-black border border-hairline dark:border-hairline-dark rounded-[2px] overflow-hidden">${renderVideoPlayer(p.videoUrl)}</div>` : ''}
+ <p class="text-sm text-muted dark:text-muted-dark leading-relaxed whitespace-pre-line">${esc(p.content)}</p>
+ ${p.enScript ? `<div class="p-3 border border-hairline dark:border-hairline-dark bg-paper dark:bg-paper-dark font-serif text-sm text-ink dark:text-ink-dark">${esc(p.enScript)}</div>` : ''}
+ <div class="pt-3 border-t border-hairline dark:border-hairline-dark flex items-center justify-end gap-3 font-mono text-[11px] uppercase tracking-wider">
+ <button type="button" data-reject-id="${esc(p.id)}" class="js-reject-post px-4 py-2 border border-crimson/50 text-crimson dark:text-crimson-dark hover:border-crimson rounded-[2px]">Từ chối</button>
+ <button type="button" data-approve-id="${esc(p.id)}" class="js-approve-post px-5 py-2 bg-forest hover:bg-forest-hover text-paper rounded-[2px]">Duyệt đăng</button>
+ </div>
+ </div>
+ `;
+ }).join('');
+ }
+
+ // ==================== SUBMIT MODAL ====================
+ function openSubmitModal(defaultType = 'english-clip') {
+ setSubmitType(defaultType);
+ const titleEl = document.getElementById('submitModalTitle');
+ const noteEl = document.getElementById('submitRoleNote');
+ const btnEl = document.getElementById('btnSubmitFormAction');
+
+ if (state.isAdmin) {
+ titleEl.textContent = 'Đăng bài trực tiếp (Ban biên tập)';
+ noteEl.textContent = `Đang đăng với tư cách BAN BIÊN TẬP (${state.adminName}) — Bài viết sẽ xuất bản ngay lập tức kèm nhãn BAN BIÊN TẬP.`;
+ btnEl.textContent = 'Xuất bản ngay';
+ document.getElementById('formAuthor').value = state.adminName;
+ document.getElementById('formClass').value = 'BAN BIÊN TẬP';
+ } else {
+ const profile = getViewerProfile();
+ titleEl.textContent = 'Gửi bài cộng tác / Clip Tiếng Anh';
+ noteEl.textContent = state.moderationEnabled
+ ? 'Chế độ kiểm duyệt đang BẬT: Bài gửi của bạn sẽ vào hàng đợi và hiển thị sau khi Ban biên tập duyệt.'
+ : 'Chế độ kiểm duyệt đang TẮT: Bài gửi của bạn sẽ được xuất bản ngay lập tức.';
+ btnEl.textContent = state.moderationEnabled ? 'Gửi chờ duyệt' : 'Đăng bài ngay';
+ if (profile.name) document.getElementById('formAuthor').value = profile.name;
+ if (profile.className) document.getElementById('formClass').value = profile.className;
+ }
+
+ document.getElementById('submitModal').classList.remove('hidden');
+ document.body.style.overflow = 'hidden';
+ }
+
+ function closeSubmitModal() {
+ document.getElementById('submitModal').classList.add('hidden');
+ document.body.style.overflow = '';
+ }
+
+ function setSubmitType(type) {
+ document.getElementById('formPostType').value = type;
+ document.querySelectorAll('.type-switch-btn').forEach(btn => {
+ const active = btn.dataset.postType === type;
+ btn.className = active
+ ? 'type-switch-btn py-2.5 text-xs font-mono uppercase tracking-wider bg-ink text-paper dark:bg-ink-dark dark:text-paper-dark font-medium transition-colors'
+ : 'type-switch-btn py-2.5 text-xs font-mono uppercase tracking-wider bg-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors';
+ });
+ document.getElementById('scriptFieldsWrap').classList.toggle('hidden', type !== 'english-clip');
+ }
+
+ function updateFormVideoPreview(url) {
+ const wrap = document.getElementById('formVideoPreviewWrap');
+ const box = document.getElementById('formVideoPreviewBox');
+ const clearBtn = document.getElementById('btnClearFormVideo');
+ const html = renderVideoPlayer(url);
+ if (html) {
+ box.innerHTML = html;
+ wrap.classList.remove('hidden');
+ clearBtn.classList.remove('hidden');
+ } else {
+ box.innerHTML = '';
+ wrap.classList.add('hidden');
+ clearBtn.classList.add('hidden');
+ }
+ }
+
+ // ==================== EVENT BINDING ====================
+ function bindEvents() {
+ // Theme Toggle
+ document.getElementById('btnToggleTheme').addEventListener('click', () => {
+ const isDark = document.documentElement.classList.toggle('dark');
+ localStorage.setItem(STORAGE.THEME, isDark ? 'dark' : 'light');
+ document.getElementById('themeLabel').textContent = isDark ? 'Sáng' : 'Tối';
+ });
+
+ // Admin Auth Button in Top Bar
+ document.getElementById('btnAdminAuth').addEventListener('click', () => {
+ if (state.isAdmin) {
+ logoutAdmin();
+ } else {
+ document.getElementById('adminLoginError').classList.add('hidden');
+ document.getElementById('inputAdminPin').value = '';
+ document.getElementById('adminLoginModal').classList.remove('hidden');
+ document.body.style.overflow = 'hidden';
+ }
+ });
+
+ function logoutAdmin() {
+ state.isAdmin = false; state.token = ''; state.role = '';
+ saveAdminSession();
+ state.posts = state.posts.filter(p => p.status === 'approved');
+ renderAll();
+ showToast('Đã chuyển về vai trò Độc giả');
+ }
+
+ document.getElementById('btnAdminLogout').addEventListener('click', logoutAdmin);
+
+ // Admin Login Modal
+ const closeAdminLogin = () => {
+ document.getElementById('adminLoginModal').classList.add('hidden');
+ document.body.style.overflow = '';
+ };
+ document.getElementById('btnCloseAdminLogin').addEventListener('click', closeAdminLogin);
+ document.getElementById('btnCancelAdminLogin').addEventListener('click', closeAdminLogin);
+ document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+ e.preventDefault();
+ const user = document.getElementById('inputAdminName').value.trim();
+ const pass = document.getElementById('inputAdminPin').value;
+ api({ action: 'login', user, pass }).then(d => {
+ Object.assign(state, { isAdmin: true, token: d.token, adminName: d.name, role: d.role });
+ saveAdminSession(); closeAdminLogin(); renderAll(); fetchFromSheets();
+ showToast('Đã đăng nhập: ' + d.name);
+ }).catch(ex => {
+ const err = document.getElementById('adminLoginError');
+ err.textContent = ex.message; err.classList.remove('hidden');
+ });
+ });
+
+ // Change PIN Modal
+ const closePinModal = () => {
+ document.getElementById('pinSettingsModal').classList.add('hidden');
+ document.body.style.overflow = '';
+ };
+ document.getElementById('btnOpenPinSettings').addEventListener('click', () => {
+ document.getElementById('inputNewPin').value = '';
+ document.getElementById('pinSettingsModal').classList.remove('hidden');
+ document.body.style.overflow = 'hidden';
+ });
+ document.getElementById('btnClosePinSettings').addEventListener('click', closePinModal);
+ document.getElementById('btnCancelPinSettings').addEventListener('click', closePinModal);
+ document.getElementById('pinSettingsForm').addEventListener('submit', (e) => {
+ e.preventDefault();
+ const oldPass = document.getElementById('inputOldPin').value;
+ const newPass = document.getElementById('inputNewPin').value;
+ syncSheetsPost({ action: 'changePassword', oldPass, newPass }).then(d => {
+ if (!d) return;
+ e.target.reset(); closePinModal(); showToast('Đã đổi mật khẩu');
+ });
+ });
+
+ // Moderation Mode Toggle
+ document.getElementById('btnToggleModerationMode').addEventListener('click', () => {
+ state.moderationEnabled = !state.moderationEnabled;
+ syncSheetsPost({ action: 'setModeration', on: state.moderationEnabled });
+ renderRoleUI();
+ showToast(`Kiểm duyệt bài trước khi đăng: ${state.moderationEnabled ? 'BẬT' : 'TẮT'}`);
+ });
+
+ // Moderation Queue Modal
+ const closeMod = () => {
+ document.getElementById('moderationModal').classList.add('hidden');
+ document.body.style.overflow = '';
+ };
+ document.getElementById('btnOpenModeration').addEventListener('click', () => {
+ renderModerationQueue();
+ document.getElementById('moderationModal').classList.remove('hidden');
+ document.body.style.overflow = 'hidden';
+ });
+ document.getElementById('btnCloseModeration').addEventListener('click', closeMod);
+ document.getElementById('moderationModal').addEventListener('click', (e) => {
+ if (e.target.id === 'moderationModal') closeMod();
+ const appBtn = e.target.closest('.js-approve-post');
+ if (appBtn) {
+ const p = state.posts.find(x => x.id === appBtn.dataset.approveId);
+ if (p) {
+ p.status = 'approved';
+ savePosts();
+ syncSheetsPost({ action: 'approvePost', id: p.id });
+ renderModerationQueue();
+ renderAll();
+ showToast('Đã duyệt đăng bài viết');
+ }
+ }
+ const rejBtn = e.target.closest('.js-reject-post');
+ if (rejBtn) {
+ state.posts = state.posts.filter(x => x.id !== rejBtn.dataset.rejectId);
+ savePosts();
+ syncSheetsPost({ action: 'deletePost', id: rejBtn.dataset.rejectId });
+ renderModerationQueue();
+ renderAll();
+ showToast('Đã từ chối bài viết');
+ }
+ });
+
+ // Filter & Search
+ document.getElementById('filterTabs').addEventListener('click', (e) => {
+ const btn = e.target.closest('.filter-tab');
+ if (!btn) return;
+ state.filter = btn.dataset.filter;
+ document.querySelectorAll('.filter-tab').forEach(el => el.classList.toggle('on', el.dataset.filter === state.filter));
+ renderMainFeed();
+ });
+
+ document.getElementById('searchInput').addEventListener('input', (e) => {
+ state.search = e.target.value;
+ renderMainFeed();
+ });
+
+ document.getElementById('btnDismissPendingNotice').addEventListener('click', () => {
+ document.getElementById('pendingNoticeBanner').classList.add('hidden');
+ });
+
+ // Global Delegation for Feed, Lead, Cinema & Comments
+ document.addEventListener('click', (e) => {
+ const likeBtn = e.target.closest('.js-like-post');
+ if (likeBtn) { e.stopPropagation(); toggleLikePost(likeBtn.dataset.likeId); return; }
+
+ const pinPostBtn = e.target.closest('.js-pin-post');
+ if (pinPostBtn) { e.stopPropagation(); togglePinPost(pinPostBtn.dataset.pinPost); return; }
+
+ const delPostBtn = e.target.closest('.js-del-post');
+ if (delPostBtn) { e.stopPropagation(); deletePost(delPostBtn.dataset.delPost); return; }
+
+ const openEl = e.target.closest('.js-open-reader');
+ if (openEl) { openReader(openEl.dataset.openId); return; }
+
+ // Comments interactions inside Reader
+ const upv = e.target.closest('.js-upvote-comment');
+ if (upv && state.activeReaderPostId) {
+ const cid = upv.dataset.upvoteComment;
+ const c = state.comments.find(x => x.id === cid);
+ if (c) {
+ if (state.upvotedComments.has(cid)) {
+ state.upvotedComments.delete(cid);
+ c.upvotes = Math.max(0, (c.upvotes || 0) - 1);
+ } else {
+ state.upvotedComments.add(cid);
+ c.upvotes = (c.upvotes || 0) + 1;
+ }
+ saveComments();
+ saveLikes();
+ syncSheetsPost({ action: 'upvoteComment', id: cid, delta: state.upvotedComments.has(cid) ? 1 : -1 });
+ renderCommentsSection(state.activeReaderPostId);
+ }
+ return;
+ }
+
+ const rep = e.target.closest('.js-reply-comment');
+ if (rep && state.activeReaderPostId) {
+ state.replyingToCommentId = rep.dataset.replyComment;
+ renderCommentsSection(state.activeReaderPostId);
+ return;
+ }
+
+ if (e.target.id === 'btnCancelReply' && state.activeReaderPostId) {
+ state.replyingToCommentId = null;
+ renderCommentsSection(state.activeReaderPostId);
+ return;
+ }
+
+ const pinC = e.target.closest('.js-pin-comment');
+ if (pinC && state.isAdmin && state.activeReaderPostId) {
+ const c = state.comments.find(x => x.id === pinC.dataset.pinComment);
+ if (c) {
+ c.pinned = !c.pinned;
+ saveComments();
+ syncSheetsPost({ action: 'togglePinComment', id: c.id });
+ renderCommentsSection(state.activeReaderPostId);
+ showToast(c.pinned ? 'Đã ghim bình luận' : 'Đã bỏ ghim bình luận');
+ }
+ return;
+ }
+
+ const delC = e.target.closest('.js-del-comment');
+ if (delC && state.isAdmin && state.activeReaderPostId) {
+ const cid = delC.dataset.delComment;
+ state.comments = state.comments.filter(x => x.id !== cid && x.parentId !== cid);
+ saveComments();
+ syncSheetsPost({ action: 'deleteComment', id: cid });
+ renderCommentsSection(state.activeReaderPostId);
+ renderAll();
+ showToast('Đã xóa bình luận');
+ }
+ });
+
+ // Reader Close
+ document.getElementById('btnCloseReader').addEventListener('click', closeReader);
+ document.getElementById('readerModal').addEventListener('click', (e) => {
+ if (e.target.id === 'readerModal') closeReader();
+ });
+
+ // Submit Modal Open/Close
+ const studentWriteBtn = document.getElementById('btnStudentWriteArticle');
+      if (studentWriteBtn) studentWriteBtn.addEventListener('click', () => openSubmitModal('article'));
+      document.getElementById('btnPrimarySubmit').addEventListener('click', () => openSubmitModal('english-clip'));
+ document.getElementById('btnAdminPublish').addEventListener('click', () => openSubmitModal('english-clip'));
+ document.getElementById('btnSubmitClipShortcut').addEventListener('click', () => openSubmitModal('english-clip'));
+ document.getElementById('btnCloseSubmit').addEventListener('click', closeSubmitModal);
+ document.getElementById('btnCancelSubmit').addEventListener('click', closeSubmitModal);
+ document.getElementById('submitModal').addEventListener('click', (e) => {
+ if (e.target.id === 'submitModal') closeSubmitModal();
+ });
+
+ document.querySelectorAll('.type-switch-btn').forEach(btn => {
+ btn.addEventListener('click', () => setSubmitType(btn.dataset.postType));
+ });
+
+ document.getElementById('formVideoUrl').addEventListener('input', (e) => {
+ state.tempVideoBlob = '';
+ 
+ updateFormVideoPreview(e.target.value);
+ });
+
+ document.getElementById('btnClearFormVideo').addEventListener('click', () => {
+ if (state.tempVideoBlob) URL.revokeObjectURL(state.tempVideoBlob);
+ state.tempVideoBlob = '';
+ document.getElementById('formVideoUrl').value = '';
+ 
+ updateFormVideoPreview('');
+ });
+
+ document.getElementById('formImageFile').addEventListener('change', async (e) => {
+ const file = e.target.files && e.target.files[0];
+ if (!file) return;
+ state.tempImageDataUrl = await resizeImageToDataUrl(file);
+ showToast('Đã tối ưu ảnh bìa');
+ });
+
+ document.getElementById('submitForm').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const link = document.getElementById('formVideoUrl').value.trim();
+ if (link && parseVideoUrl(link)?.kind !== 'iframe') { showToast('Chỉ nhận link YouTube hoặc Google Drive'); return; }
+ const type = document.getElementById('formPostType').value;
+ const author = document.getElementById('formAuthor').value.trim();
+ const className = document.getElementById('formClass').value.trim();
+ if (!state.isAdmin) saveViewerProfile(author, className);
+
+ const isPending = !state.isAdmin && state.moderationEnabled;
+
+ const newPost = {
+ id: 'post-' + Date.now(),
+ type,
+ category: toCategory(document.getElementById('formCategory').value),
+ status: isPending ? 'pending' : 'approved',
+ pinned: false,
+ authorRole: state.isAdmin ? 'admin' : 'viewer',
+ title: document.getElementById('formTitle').value.trim(),
+ author,
+ className,
+ date: formatNowDate(),
+ duration: document.getElementById('formDuration').value.trim(),
+ videoUrl: document.getElementById('formVideoUrl').value.trim(),
+ imageUrl: state.tempImageDataUrl || document.getElementById('formImageUrl').value.trim(),
+ content: document.getElementById('formContent').value.trim(),
+ enScript: document.getElementById('formEnScript').value.trim(),
+ viScript: document.getElementById('formViScript').value.trim(),
+ vocab: [],
+ likes: 0
+ };
+
+ const sendBtn = document.getElementById('btnSubmitFormAction');
+ sendBtn.disabled = true;
+ const sent = await syncSheetsPost({ action: 'addPost', post: newPost });
+ sendBtn.disabled = false;
+ if (!sent) return;
+ fetchFromSheets();
+
+ e.target.reset();
+ state.tempVideoBlob = '';
+ state.tempImageDataUrl = '';
+ updateFormVideoPreview('');
+ closeSubmitModal();
+ renderAll();
+
+ if (isPending) {
+ document.getElementById('pendingNoticeBanner').classList.remove('hidden');
+ showToast('Đã gửi bài vào hàng đợi kiểm duyệt');
+ } else {
+ showToast('Đã xuất bản bài viết mới');
+ }
+ });
+
+ }
+
+ const EN = {"vai trò: độc giả": "Role: Reader", "vai trò: ban biên tập": "Role: Editor", "đăng nhập ban biên tập": "Editor sign in", "đăng xuất": "Sign out", "tối": "Dark", "sáng": "Light", "ấn phẩm tuyên truyền lối sống bền vững & diễn thuyết tiếng anh học đường": "Sustainable living and English speaking at school", "học sinh viết bài": "Write an article", "gửi bài cộng tác": "Submit a post", "+ đăng bài ngay": "+ Publish now", "đăng bài ngay": "Publish now", "chờ duyệt": "Pending", "duyệt bài trước khi đăng:": "Review before publishing:", "bật": "ON", "tắt": "OFF", "đổi mật khẩu": "Change password", "tất cả": "All", "clip tiếng anh": "English clips", "giảm nhựa": "Less plastic", "năng lượng": "Energy", "tiết kiệm nước": "Save water", "ăn xanh & thực phẩm": "Green food", "tái chế & sáng tạo": "Recycling", "góc học đường": "School life", "thiên nhiên & cây xanh": "Nature and trees", "khác": "Other", "góc diễn thuyết tiếng anh": "English speaking corner", "gửi clip diễn thuyết": "Submit a speaking clip", "bài viết & lưu trữ đã duyệt": "Published posts", "không tìm thấy bài viết phù hợp.": "No matching posts.", "hãy thử đổi từ khóa tìm kiếm hoặc chọn lại chuyên mục khác.": "Try another keyword or category.", "chưa có bài viết nào. hãy gửi bài đầu tiên!": "No posts yet. Submit the first one!", "tạp chí & diễn đàn lối sống xanh học đường.": "The school green living magazine and forum.", "đóng": "Close", "hủy": "Cancel", "gửi bài cộng tác / clip tiếng anh": "Submit a post or English clip", "đăng bài trực tiếp (ban biên tập)": "Publish as editor", "loại nội dung": "Content type", "bài viết tuyên truyền": "Article", "tiêu đề *": "Title *", "tác giả / nhóm *": "Author / group *", "lớp / đơn vị *": "Class / unit *", "chuyên mục": "Category", "chọn hoặc tự nhập": "Pick or type your own", "link video (youtube hoặc google drive)": "Video link (YouTube or Google Drive)", "link ảnh bìa (tùy chọn)": "Cover image link (optional)", "hoặc tải ảnh từ máy": "Or upload an image", "nội dung bài viết / tóm tắt clip *": "Article text / clip summary *", "english script (lời thoại tiếng anh)": "English script", "bản dịch tiếng việt (tùy chọn)": "Vietnamese translation (optional)", "bản dịch tiếng việt": "Vietnamese translation", "gửi bài": "Submit", "gửi chờ duyệt": "Send for review", "xuất bản ngay": "Publish now", "gỡ video": "Remove video", "chế độ kiểm duyệt đang bật: bài gửi của bạn sẽ vào hàng đợi và hiển thị sau khi ban biên tập duyệt.": "Review is on: your post appears after an editor approves it.", "chế độ kiểm duyệt đang tắt: bài gửi của bạn sẽ được xuất bản ngay lập tức.": "Review is off: your post is published immediately.", "tên đăng nhập": "Username", "mật khẩu": "Password", "xác nhận": "Confirm", "nhập mật khẩu...": "Enter password...", "mật khẩu hiện tại": "Current password", "mật khẩu mới (từ 8 ký tự)": "New password (8+ characters)", "lưu mật khẩu": "Save password", "tìm tiêu đề, tác giả, lớp...": "Search title, author, class...", "đọc bài & bình luận": "Read and comment", "viết bình luận mới": "Write a comment", "gửi bình luận": "Post comment", "họ và tên của bạn *": "Your name *", "lớp / nhóm (vd: 11a2) *": "Class / group (e.g. 11A2) *", "chia sẻ cảm nhận, góp ý phát âm hoặc câu hỏi của bạn...": "Share thoughts, pronunciation tips or questions...", "trả lời": "Reply", "gửi trả lời": "Send reply", "xóa": "Delete", "xóa bài": "Delete post", "ghim tiêu điểm": "Feature", "bỏ ghim": "Unpin", "ghim bình luận": "Pin comment", "ghim": "Pinned", "từ chối": "Reject", "duyệt đăng": "Approve", "nghe đọc mẫu en": "Listen in English", "dừng đọc": "Stop", "sao chép tóm tắt": "Copy summary", "học sinh": "Student", "ban biên tập": "Editorial team", "đã gửi bài vào hàng đợi kiểm duyệt": "Sent for review", "đã xuất bản bài viết mới": "Post published", "chỉ nhận link youtube hoặc google drive": "Only YouTube or Google Drive links", "đang đồng bộ dữ liệu từ google sheets...": "Loading from Google Sheets..."};
+ let lang = 'vi'; try { lang = localStorage.getItem('sx_lang') || 'vi'; } catch (e) {}
+ const RULES = [[/^(\d+) bài$/i, '$1 posts'], [/^(\d+) bình luận$/i, '$1 comments'], [/^Hữu ích \((\d+)\)$/i, 'Helpful ($1)'], [/^Bình luận & thảo luận \((\d+)\)$/i, 'Comments ($1)']];
+ function tr(s) {
+ const key = s.replace(/\s+/g, ' ').trim(); if (!key) return s;
+ let out = EN[key.toLowerCase()];
+ if (!out) { const r = RULES.find(x => x[0].test(key)); if (r) out = key.replace(r[0], r[1]); }
+ return out ? s.replace(s.trim(), () => out) : s;
+ }
+ function translate() {
+ const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ let n;
+ while ((n = w.nextNode())) {
+ if (n.parentElement.closest('script,style,textarea,[data-no-i18n]')) continue;
+ if (n.vi === undefined || (n.nodeValue !== n.vi && n.nodeValue !== n.en)) n.vi = n.nodeValue;
+ n.en = tr(n.vi);
+ const v = lang === 'en' ? n.en : n.vi;
+ if (n.nodeValue !== v) n.nodeValue = v;
+ }
+ document.querySelectorAll('[placeholder]').forEach(el => {
+ el.dataset.vi = el.dataset.vi || el.placeholder;
+ el.placeholder = lang === 'en' ? tr(el.dataset.vi) : el.dataset.vi;
+ });
+ document.documentElement.lang = lang;
+ const btn = document.getElementById('btnLang'), label = lang === 'en' ? 'Tiếng Việt' : 'English';
+ if (btn.textContent !== label) btn.textContent = label;
+ }
+ window.addEventListener('DOMContentLoaded', () => {
+ document.getElementById('btnLang').onclick = () => { lang = lang === 'en' ? 'vi' : 'en'; try { localStorage.setItem('sx_lang', lang); } catch (e) {} translate(); };
+ new MutationObserver(translate).observe(document.body, { childList: true, subtree: true });
+ translate();
+ });
+
+ // ==================== BOOTSTRAP ====================
+ window.addEventListener('DOMContentLoaded', () => {
+ initTheme();
+ document.getElementById('today').textContent = new Date().toLocaleDateString('vi-VN');
+ loadStorage();
+ bindEvents();
+ renderAll();
+ fetchFromSheets();
+ if (!API_URL) showToast('Chưa dán link Web App vào API_URL');
+ });
+ </script>
+ </body>
+</html>
